@@ -1,0 +1,24 @@
+.auth-page,.cosmos{min-height:100dvh;color:#f1f0ff;background:radial-gradient(1px 1px at 20px 30px,#fff9,transparent) 0 0/130px 150px,radial-gradient(1px 1px at 70px 90px,#fff6,transparent) 0 0/190px 170px,radial-gradient(60% 50% at 80% 10%,#a03cff33,transparent),radial-gradient(70% 60% at 10% 90%,#776cfe40,transparent),#090a1c}
+.auth-card,.glass{background:#ffffff0f;border:1px solid #ffffff24;border-radius:24px;backdrop-filter:blur(18px);color:inherit;box-shadow:0 24px 80px #0006}
+.auth-page :is(h1,h2,p,label,a,span){color:inherit}
+.auth-field input,.cosmos input{width:100%;min-height:48px;padding:0 14px;border-radius:12px;border:1px solid #ffffff38;background:#0005;color:inherit}
+.auth-submit,.cosmos .primary{min-height:48px;padding:0 28px;border:0;border-radius:999px;background:#5B53E3;color:#fff;font-weight:700}
+.cosmos{display:grid;align-content:start;justify-items:center;gap:20px;padding:24px 16px;text-align:center;font-family:var(--font-body)}
+.cosmos .glass{width:min(640px,100%);padding:24px;display:grid;gap:18px;text-align:start}
+.cosmos button{cursor:pointer;color:inherit;background:#ffffff14;border:1px solid #ffffff38;border-radius:12px;min-height:44px;padding:8px 14px}
+.cosmos button:disabled{opacity:.45;cursor:default}
+.steps{display:flex;gap:8px;width:min(320px,100%);list-style:none;padding:0}
+.steps li{flex:1;height:5px;border-radius:9px;background:#ffffff2e}.steps li.done{background:#00EA99}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.cosmos .tiles button{min-height:72px;transition:transform .2s}.cosmos .tiles button:hover{transform:translateY(-2px)}
+.cosmos button[aria-pressed=true]{background:#776cfe59;border-color:#00EA99;box-shadow:0 0 20px #776cfe80}
+.row{display:flex;gap:12px;align-items:center}.row img{width:56px;height:56px;border-radius:12px;object-fit:cover}.row>span{flex:1}
+.sky{position:relative;width:100%;height:65dvh;overflow:hidden;touch-action:none;cursor:grab}
+.plane{position:absolute;inset:50% auto auto 50%}
+.cosmos .planet{position:absolute;translate:-50% -50%;padding:0;border-radius:50%;overflow:hidden;box-shadow:0 0 28px #776cfeb3;animation:float 7s ease-in-out infinite alternate}
+.planet img{width:100%;height:100%;object-fit:cover;pointer-events:none}
+.planet::after{content:'';position:absolute;inset:0;border-radius:50%;box-shadow:inset -10px -10px 18px #000a}
+@keyframes float{to{transform:translateY(-10px)}}
+@media(prefers-reduced-motion:reduce){.cosmos *{animation:none!important;transition:none!important}}
+:is(.light,[data-theme=light]) :is(.auth-page,.cosmos){color:#1b1a36;background-color:#f1f0ff}
+:is(.light,[data-theme=light]) :is(.auth-card,.glass,.auth-field input,.cosmos input){background:#ffffffd9;border-color:#776cfe55}

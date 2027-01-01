@@ -1,0 +1,105 @@
+/* Podcast detail: artwork leads the page hierarchy */
+.detail-header{grid-template-columns:minmax(0,1fr);justify-items:start;align-items:start;gap:20px;padding:clamp(18px,3vw,32px)}
+.detail-header>img,.detail-header>.detail-placeholder{width:clamp(220px,34vw,340px);max-width:100%;aspect-ratio:1;justify-self:center;border-radius:20px}
+.detail-header>div{width:100%;min-width:0}
+.detail-header h1{margin-top:0}
+@media(max-width:600px){.detail-header{grid-template-columns:minmax(0,1fr);gap:16px}.detail-header>img,.detail-header>.detail-placeholder{width:min(78vw,300px);justify-self:center}.detail-header>div{width:100%}}
+
+.unified-search-page .explore-search>div{align-items:center}.unified-search-page .explore-search button{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;white-space:nowrap}.unified-search-page .listener-section{padding-block:22px}.unified-search-page .simple-list>a{min-width:0}
+
+.social-post-author a:hover,.social-comment a:hover{color:var(--color-primary);text-decoration:underline;text-underline-offset:3px}.social-comment a{font-weight:750}
+.profile-social-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.profile-social-actions .avatar-controls{display:flex;align-items:center;flex-wrap:wrap;gap:8px;width:100%}
+.profile-social-actions .avatar-controls>*{max-width:100%}
+.privacy-settings select{width:100%;max-width:100%;min-width:0}
+.dashboard-profile-panel>.dashboard-privacy{width:100%;min-width:0}
+
+
+/* Premium player ticker: keep titles on one line and move them like a live marquee. */
+.player-marquee {
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: inherit;
+  mask-image: linear-gradient(90deg, transparent 0, #000 4%, #000 96%, transparent 100%);
+}
+.player-marquee > span {
+  display: inline-block;
+  max-width: 100%;
+  white-space: nowrap;
+  animation: player-marquee-scroll 13s ease-in-out infinite alternate;
+  will-change: transform;
+}
+.player-marquee:hover > span { animation-play-state: paused; }
+@keyframes player-marquee-scroll {
+  0%, 12% { transform: translateX(0); }
+  88%, 100% { transform: translateX(var(--marquee-distance, -42%)); }
+}
+html[dir="rtl"] .player-marquee > span { animation-name: player-marquee-scroll-rtl; }
+@keyframes player-marquee-scroll-rtl {
+  0%, 12% { transform: translateX(0); }
+  88%, 100% { transform: translateX(var(--marquee-distance, 42%)); }
+}
+.mini-player-copy { min-width: 0; overflow: hidden; }
+.mini-player-copy strong, .mini-player-copy span { overflow: visible; text-overflow: clip; white-space: nowrap; }
+.mini-player-copy .player-marquee > span { max-width: none; }
+.player-expanded-meta h2.player-marquee { width: 100%; }
+.player-waveform--loading i { animation: player-wave-pulse .9s ease-in-out infinite alternate; opacity: .68; }
+@keyframes player-wave-pulse { from { transform: scaleY(.34); opacity: .42; } to { transform: scaleY(1); opacity: .95; } }
+@media (prefers-reduced-motion: reduce) {
+  .player-marquee > span, .player-waveform--loading i { animation: none !important; }
+}
+
+/* Playlist picker shared by the expanded player and episode rows. */
+.playlist-picker-backdrop { position: fixed; inset: 0; z-index: 120; display: grid; place-items: center; padding: 18px; background: rgba(3,8,18,.62); backdrop-filter: blur(7px); }
+.playlist-picker { width: min(440px,100%); max-height: min(82vh,620px); overflow: auto; display: grid; gap: 14px; padding: 18px; border: 1px solid var(--border); border-radius: 20px; background: var(--surface-card); color: var(--text-primary); box-shadow: 0 24px 80px rgba(0,0,0,.32); }
+.playlist-picker>header,.playlist-picker>footer { display:flex; align-items:center; justify-content:space-between; gap:10px; }
+.playlist-picker>header strong { font-size:16px; }
+.playlist-picker>header button { width:34px;height:34px;display:grid;place-items:center;border:0;border-radius:10px;background:var(--surface-muted);color:inherit; }
+.playlist-picker-list { display:grid; gap:5px; max-height:260px; overflow:auto; }
+.playlist-picker-list label { display:flex; align-items:center; gap:10px; min-height:42px; padding:7px 10px; border:1px solid var(--border); border-radius:10px; }
+.playlist-picker-list input { accent-color:var(--color-primary); width:17px;height:17px; }
+.playlist-picker-create { display:flex; gap:8px; }
+.playlist-picker-create input { flex:1;min-width:0;min-height:40px;padding:8px 11px;border:1px solid var(--border);border-radius:10px;background:var(--surface-input);color:inherit; }
+.playlist-picker-create button { display:flex;align-items:center;gap:5px;padding:0 12px;border:0;border-radius:10px;background:var(--color-primary);color:white; }
+.playlist-picker>footer button { display:inline-flex;align-items:center;gap:6px; }
+.offline-download-wrap { position:relative;display:inline-flex; }
+.offline-download-error { position:absolute;z-index:20;inset-block-end:100%;inset-inline-end:0;width:190px;padding:7px;border-radius:8px;background:var(--surface-dropdown);color:var(--color-danger);font-size:11px;box-shadow:var(--shadow-md); }
+.playlist-spin { animation:player-spin .8s linear infinite; }
+
+/* Podcast artwork is the visual lead, above its metadata in every direction. */
+.detail-header { display:flex !important; flex-direction:column; align-items:center !important; gap:20px !important; }
+.detail-header>img,.detail-header>.detail-placeholder { order:0; width:clamp(240px,42vw,380px) !important; max-width:min(82vw,380px) !important; aspect-ratio:1; object-fit:cover; }
+.detail-header>div { order:1; width:100%; text-align:start; }
+.detail-header>div .detail-actions { display:flex; flex-wrap:wrap; gap:10px; }
+
+/* More compact top-bar controls, without shrinking touch targets below 38px. */
+.topbar .header-search button,.topbar .icon-button { width:38px;min-width:38px;height:38px;min-height:38px;padding:0; }
+.topbar .header-search button svg,.topbar .icon-button svg { width:16px;height:16px; }
+.topbar-actions { gap:8px; }
+.profile-owner-cover-preview { width:100%;min-height:150px;border:1px solid var(--border);border-radius:14px;background-position:center;background-size:cover;background-color:var(--surface-muted); }
+.profile-owner-media { display:grid;gap:10px;width:100%; }
+
+/* Mobile viewport containment: popovers must never be clipped by narrow screens or RTL layouts. */
+@media (max-width: 767px) {
+  .popover-panel { position: fixed; top: calc(64px + env(safe-area-inset-top, 0px)); inset-inline: 10px !important; width: auto; max-width: none; max-height: min(72svh, 560px); z-index: 120; }
+  .media-menu__list { position: fixed; inset-inline: 10px !important; bottom: calc(82px + env(safe-area-inset-bottom, 0px)); top: auto; width: auto; min-width: 0; max-width: none; max-height: min(55svh, 360px); overflow: auto; z-index: 130; }
+  .dashboard-subnav { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)); width: 100%; min-width: 0; overflow: hidden; }
+  .dashboard-subnav button { min-width: 0; white-space: normal; justify-content: center; padding-inline: 6px; }
+  .premium-dashboard, .premium-dashboard * { min-width: 0; }
+  .premium-dashboard { overflow-x: clip; }
+  .dashboard-content-grid, .dashboard-panel, .dashboard-profile-panel, .profile-editor, .profile-editor > * { min-width: 0; max-width: 100%; }
+  .profile-editor input, .profile-editor textarea, .privacy-settings, .privacy-settings select { width: 100%; max-width: 100%; }
+}
+
+/* Account tab: compact accordion sections, with no forced horizontal scrolling. */
+.account-accordion { border: 1px solid var(--border); border-radius: 14px; background: var(--surface-card); overflow: clip; }
+.account-accordion + .account-accordion { margin-top: 10px; }
+.account-accordion > summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 52px; padding: 12px 15px; cursor: pointer; list-style: none; font-weight: 750; }
+.account-accordion > summary::-webkit-details-marker { display: none; }
+.account-accordion > summary::after { content: '+'; color: var(--color-primary); font-size: 20px; line-height: 1; }
+.account-accordion[open] > summary::after { content: '−'; }
+.account-accordion__body { padding: 0 15px 15px; min-width: 0; }
+.profile-owner-avatar-preview { width: 54px; height: 54px; object-fit: cover; border-radius: 50%; border: 2px solid var(--border); }
+
