@@ -4,10 +4,10 @@
   "version": "0.1.0",
   "scripts": {
     "dev": "tsx watch src/main.ts",
-    "build": "node --max-old-space-size=4096 node_modules/typescript/bin/tsc -p tsconfig.json",
+    "build": "node --max-old-space-size=4096 --max-semi-space-size=16 node_modules/typescript/bin/tsc -p tsconfig.json",
     "start": "node dist/main.js",
     "lint": "eslint src",
-    "typecheck": "node --max-old-space-size=4096 node_modules/typescript/bin/tsc --noEmit -p tsconfig.json",
+    "typecheck": "node --max-old-space-size=4096 --max-semi-space-size=16 node_modules/typescript/bin/tsc --noEmit -p tsconfig.json",
     "test": "vitest run --pool=threads --maxWorkers=1",
     "rss:enqueue": "tsx src/rss/enqueue.ts",
     "notifications:dev": "tsx watch src/notifications/main.ts",

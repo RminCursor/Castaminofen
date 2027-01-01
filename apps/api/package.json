@@ -4,10 +4,10 @@
   "version": "0.1.0",
   "scripts": {
     "dev": "prisma generate && node scripts/dev.mjs",
-    "build": "prisma generate && node --max-old-space-size=4096 node_modules/typescript/bin/tsc -p tsconfig.json",
+    "build": "prisma generate && node --max-old-space-size=4096 --max-semi-space-size=16 node_modules/typescript/bin/tsc -p tsconfig.json",
     "start": "node dist/main.js",
     "lint": "eslint src",
-    "typecheck": "prisma generate && node --max-old-space-size=4096 node_modules/typescript/bin/tsc --noEmit -p tsconfig.json",
+    "typecheck": "prisma generate && node --max-old-space-size=4096 --max-semi-space-size=16 node_modules/typescript/bin/tsc --noEmit -p tsconfig.json",
     "test": "vitest run --config vitest.config.ts --pool=threads --maxWorkers=1",
     "db:generate": "prisma generate",
     "db:migrate": "prisma migrate dev",

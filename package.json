@@ -9,9 +9,9 @@
   },
   "scripts": {
     "dev": "turbo dev",
-    "build": "turbo build",
-    "lint": "eslint apps packages --max-warnings=0",
-    "typecheck": "turbo typecheck",
+    "build": "turbo build --concurrency=1",
+    "lint": "node --max-old-space-size=4096 --max-semi-space-size=16 node_modules/eslint/bin/eslint.js apps packages --max-warnings=0",
+    "typecheck": "turbo typecheck --concurrency=1",
     "test": "turbo test --concurrency=1",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
