@@ -12,3 +12,6 @@ coverage
 .DS_Store
 *.log
 apps/api/src/generated
+apps/web/playwright-acceptance-report
+apps/web/playwright-report
+apps/web/test-results

@@ -4,5 +4,10 @@ import { fileURLToPath } from 'node:url';
 export default defineConfig({
   resolve: { alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) } },
   esbuild: { jsx: 'automatic' },
-  test: { environment: 'node', include: ['src/**/*.spec.ts'] }
+  test: {
+    environment: 'node',
+    include: ['src/**/*.spec.ts'],
+    pool: 'threads',
+    maxWorkers: 1
+  }
 });
